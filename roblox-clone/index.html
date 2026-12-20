@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoboX — миры игроков</title>
+<style>
+:root{color-scheme:dark;--bg:#111318;--panel:#1b1e26;--muted:#aeb4c2;--accent:#5b8cff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f6fb;font:15px system-ui,Segoe UI,sans-serif}
+header{height:64px;display:flex;align-items:center;gap:24px;padding:0 22px;background:#191c23;border-bottom:1px solid #2b303b;position:sticky;top:0}
+.logo{font-size:22px;font-weight:900;color:#80a8ff}nav{display:flex;gap:18px;color:var(--muted)}nav a{color:inherit;text-decoration:none}
+main{max-width:1180px;margin:28px auto;padding:0 18px}.welcome{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:30px;margin:0 0 6px}.muted{color:var(--muted)}.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-top:24px}
+.panel{background:var(--panel);border:1px solid #2b303b;border-radius:16px;padding:18px}.world{min-height:330px;background:linear-gradient(#7db8ff 0 58%,#62ad65 58%);border-radius:12px;position:relative;overflow:hidden;display:grid;place-items:center}
+.sun{position:absolute;width:58px;height:58px;border-radius:50%;background:#ffe49a;right:11%;top:12%}.island{position:absolute;width:70%;height:90px;bottom:0;background:#398c54;border-radius:50% 50% 0 0}
+.avatar{position:relative;width:54px;height:112px;z-index:2;filter:drop-shadow(0 6px 3px #245b4b55)}.head{width:44px;height:44px;margin:auto;background:#ffd2a6;border-radius:12px}.body{width:48px;height:48px;margin:3px auto;background:#477ce8;border-radius:8px}.legs{display:flex;justify-content:center;gap:5px}.legs i{display:block;width:18px;height:24px;background:#26334c;border-radius:4px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{background:var(--accent);border:0;color:white;padding:10px 15px;border-radius:9px;font-weight:700;cursor:pointer}button.secondary{background:#303746}button:active{transform:scale(.98)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}.game{background:#252a35;border-radius:12px;overflow:hidden}.thumb{height:94px;display:grid;place-items:center;font-size:38px;background:linear-gradient(135deg,#526fbb,#8c67a8)}.game div:last-child{padding:10px;font-weight:700}
+.stat{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #303541}.stat:last-child{border:0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}header{gap:12px}nav{gap:10px;font-size:13px}}
+</style></head>
+<body>
+<header><div class="logo">RoboX</div><nav><a href="#discover">Открыть миры</a><a href="#avatar">Аватар</a><a href="#about">О проекте</a></nav><span style="margin-left:auto;color:#aeb4c2">Гость</span></header>
+<main>
+<section class="welcome"><div><h1>Твой мир. Твои правила.</h1><div class="muted">Играй, исследуй и создавай собственные миры.</div></div><button id="login">Войти / регистрация</button></section>
+<div class="layout">
+<section class="panel" id="discover"><h2>Популярные миры</h2><div class="cards">
+<div class="game"><div class="thumb">🏙️</div><div>Городская жизнь</div></div>
+<div class="game"><div class="thumb">🏝️</div><div>Остров приключений</div></div>
+<div class="game"><div class="thumb">🚀</div><div>Космическая станция</div></div>
+<div class="game"><div class="thumb">🏁</div><div>Гонки</div></div>
+</div><p class="muted">Это демонстрационные карточки. Онлайн-мультиплеер и загрузка пользовательских миров пока не подключены.</p></section>
+<aside class="panel" id="avatar"><h2>Твой аватар</h2><div class="world"><div class="sun"></div><div class="island"></div><div class="avatar"><div class="head"></div><div class="body" id="shirt"></div><div class="legs"><i></i><i></i></div></div></div>
+<div class="controls"><button id="change">Сменить цвет</button><button class="secondary" id="dance">Танец</button></div>
+<div class="stat"><span class="muted">Баланс</span><b>🪙 100</b></div><div class="stat"><span class="muted">Уровень</span><b>1</b></div><div class="stat"><span class="muted">Статус</span><b>Гость</b></div>
+</aside></div>
+<section class="panel" id="about" style="margin-top:18px"><h2>RoboX — ранняя версия</h2><p class="muted">Независимый проект с собственной графикой и названием. Сейчас это интерфейс-прототип; аккаунты, серверы, чат, редактор миров и настоящая 3D-игра будут отдельными этапами разработки.</p></section>
+</main>
+<script>
+const colors=['#477ce8','#e45d68','#55a879','#a16be0','#e39b45'];let n=0;
+document.querySelector('#change').onclick=()=>{n=(n+1)%colors.length;document.querySelector('#shirt').style.background=colors[n]};
+document.querySelector('#dance').onclick=()=>{const a=document.querySelector('.avatar');a.animate([{transform:'rotate(0)'},{transform:'rotate(18deg) translateY(-12px)'},{transform:'rotate(-18deg)'},{transform:'rotate(0)'}],{duration:650})};
+document.querySelector('#login').onclick=()=>alert('Авторизация появится после подключения серверной части RoboX.');
+</script></body></html>
